@@ -107,8 +107,11 @@ app.delete('/menu/:id', auth, adminOnly, async (req, res) => {
 });
 
 app.use(require('./routes-customer'));
+app.use(require('./routes-admin'));
 app.use(require('./routes-customer'));
+app.use(require('./routes-admin'));
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, '0.0.0.0', () => console.log(`API jalan di port ${PORT}`));
+
 
 
