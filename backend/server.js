@@ -106,5 +106,9 @@ app.delete('/menu/:id', auth, adminOnly, async (req, res) => {
   res.json({ message: 'Menu dihapus' });
 });
 
+app.use(require('./routes-customer'));
+app.use(require('./routes-customer'));
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, '0.0.0.0', () => console.log(`API jalan di port ${PORT}`));
+
+

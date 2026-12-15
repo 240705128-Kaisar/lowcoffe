@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { Slot, useRouter, useSegments } from 'expo-router';
 import { AuthProvider, useAuth } from '../lib/auth';
+import { ShopProvider } from '../lib/shop';
 
 function Guard() {
   const { user, loading } = useAuth();
@@ -33,7 +34,8 @@ function Guard() {
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <Guard />
+      <ShopProvider><Guard /></ShopProvider>
     </AuthProvider>
   );
 }
+
